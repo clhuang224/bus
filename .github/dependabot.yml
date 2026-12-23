@@ -13,8 +13,26 @@ updates:
       default-days: 3
       semver-major-days: 14
     groups:
-      npm-minor-and-patch:
-        applies-to: version-updates
+      testing:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+          - '@testing-library/*'
+      linting:
+        patterns:
+          - 'eslint'
+          - 'eslint-*'
+          - '@eslint/*'
+          - 'typescript-eslint'
+          - '@typescript-eslint/*'
+          - 'prettier'
+          - 'prettier-*'
+          - '@prettier/*'
+          - 'oxlint*'
+          - 'oxfmt*'
+      others:
+        patterns:
+          - '*'
         update-types:
           - minor
           - patch
