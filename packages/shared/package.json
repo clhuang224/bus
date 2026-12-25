@@ -13,12 +13,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "pnpm -w exec tsc -p packages/shared/tsconfig.build.json",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint .",
     "prepare": "pnpm run build",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "pnpm -w exec tsc -p packages/shared --noEmit"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

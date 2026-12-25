@@ -11,7 +11,7 @@
     "start": "react-router-serve ./build/server/index.js",
     "test": "vitest run --config vitest.config.ts",
     "test:e2e": "playwright test",
-    "typecheck": "react-router typegen && tsc",
+    "typecheck": "react-router typegen && pnpm -w exec tsc -p apps/web",
     "lint": "eslint ."
   },
   "dependencies": {
