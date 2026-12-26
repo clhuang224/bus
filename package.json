@@ -4,7 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@11.4.0",
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
     "prepare": "husky",
@@ -21,6 +21,7 @@
   "devDependencies": {
     "concurrently": "^10.0.7",
     "husky": "^9.1.7",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.3",
+    "typescript": "7.0.2"
   }
 }

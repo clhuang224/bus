@@ -168,6 +168,22 @@ describe('RouteMap', () => {
     }))
   })
 
+  it('shows stops when tiles are still loading after BaseMap reports load', () => {
+    vi.spyOn(mockMap, 'isStyleLoaded').mockReturnValue(false)
+
+    renderWithStore(
+      <RouteMap
+        onSelectStop={vi.fn()}
+        onSelectVehicle={vi.fn()}
+        selectedStop={null}
+        stops={[stop]}
+      />,
+      { store: createGeolocationStore() },
+    )
+
+    expect(findMarkerElement(stop.name)).toBeDefined()
+  })
+
   it('hides stop markers that would overlap, keeping both terminals', async () => {
     const crowdedStops = [
       { id: 'first', name: '起站', position: [121.55, 25.03], sequence: 1 },
@@ -273,12 +289,14 @@ describe('RouteMap', () => {
     await waitFor(() => {
       expect(findMarkerElement(vehicle.plateNumb)).toBeDefined()
     })
+    expect(mockMap.flyTo).toHaveBeenCalledWith(
+      expect.objectContaining({ center: vehicle.position }),
+    )
+    mockMap.flyTo.mockClear()
     findMarkerElement(vehicle.plateNumb)?.click()
 
     expect(onSelectVehicle).toHaveBeenCalledWith(null)
-    expect(mockMap.flyTo).not.toHaveBeenCalledWith(
-      expect.objectContaining({ center: vehicle.position }),
-    )
+    expect(mockMap.flyTo).not.toHaveBeenCalled()
   })
 
   it('renders only the stop name in the selected stop popup', async () => {

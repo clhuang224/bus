@@ -120,6 +120,7 @@ export class RoutePersistenceService {
 
       throw new Error(
         `Failed to persist route ${record.route.uuid} for ${cityName}: ${message}`,
+        { cause: error },
       )
     }
   }

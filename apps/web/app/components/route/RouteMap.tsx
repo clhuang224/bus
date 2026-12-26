@@ -74,7 +74,6 @@ export const RouteMap = ({
 }: PropType) => {
   const { t } = useTranslation()
   const [map, setMap] = useState<MapLibreMap | null>(null)
-  const [isMapReady, setIsMapReady] = useState(false)
   const [popupContainer, setPopupContainer] = useState<HTMLDivElement | null>(
     null,
   )
@@ -121,33 +120,11 @@ export const RouteMap = ({
     : null
 
   useEffect(() => {
-    if (!map) {
-      setIsMapReady(false)
-      return
-    }
-
-    if (map.isStyleLoaded()) {
-      setIsMapReady(true)
-      return
-    }
-
-    const handleLoad = () => {
-      setIsMapReady(true)
-    }
-
-    map.once('load', handleLoad)
-
-    return () => {
-      map.off('load', handleLoad)
-    }
-  }, [map])
-
-  useEffect(() => {
     initialBoundsFittedRef.current = false
   }, [routeIdentity])
 
   useEffect(() => {
-    if (!map || !isMapReady) return
+    if (!map) return
     const markerCleanupFns: Array<() => void> = []
 
     markerMap.current.forEach((marker) => marker.remove())
@@ -328,7 +305,6 @@ export const RouteMap = ({
     }
   }, [
     highlightedStopId,
-    isMapReady,
     map,
     onSelectStop,
     onSelectVehicle,
@@ -341,7 +317,7 @@ export const RouteMap = ({
   ])
 
   useEffect(() => {
-    if (!map || !isMapReady) return
+    if (!map) return
 
     if (popupRef.current) {
       popupRef.current.remove()
@@ -402,7 +378,7 @@ export const RouteMap = ({
       popupRef.current.remove()
       popupRef.current = null
     }
-  }, [isMapReady, map, selectedStop, selectedVehicleId, vehiclesById])
+  }, [map, selectedStop, selectedVehicleId, vehiclesById])
 
   useEffect(() => {
     if (!map) return
