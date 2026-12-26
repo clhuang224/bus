@@ -131,7 +131,9 @@ Mark breaking changes with `!` in the header or a `BREAKING CHANGE:` footer when
 This repository uses Husky hooks as a local quality gate:
 
 - `pre-commit` runs `pnpm run lint` and `pnpm run typecheck`
-- `commit-msg` validates the Conventional Commit header format
+- `commit-msg` requires a Conventional Commit header unless Git has an
+  active merge (`MERGE_HEAD`) and the header starts with `Merge ` followed
+  by a description
 - `pre-push` runs `pnpm run test`
 
 When preparing changes, expect these hooks to run unless the user explicitly asks to bypass them.

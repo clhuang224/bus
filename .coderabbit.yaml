@@ -31,7 +31,8 @@ reviews:
         - Code should explain itself through names and small functions.
           Flag comments that restate the code; keep only tool directives and
           reasons the code cannot carry.
-        - Commits follow Conventional Commits with a body.
+        - Commits follow Conventional Commits with a body. Allow Git's
+          default merge messages for merge commits.
     - path: 'apps/web/**'
       instructions: |
         Follow apps/web/AGENTS.md.
