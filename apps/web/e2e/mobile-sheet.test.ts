@@ -142,58 +142,6 @@ async function expandSheet(page: Page) {
   await waitForSheetToSettle(page)
 }
 
-async function readLastTappableMarkerLabel(
-  page: Page,
-  candidateLabels: string[],
-) {
-  return page.evaluate((candidateLabels) => {
-    const sheetTop = document
-      .querySelector('[data-vaul-drawer]')!
-      .getBoundingClientRect().top
-    const headerBottom = document
-      .querySelector('header')!
-      .getBoundingClientRect().bottom
-    const tappableLabels = new Set(
-      [
-        ...document.querySelectorAll<HTMLElement>(
-          '.maplibregl-marker[role="button"]',
-        ),
-      ]
-        .filter((marker) => {
-          const rect = marker.getBoundingClientRect()
-          return (
-            marker.style.display !== 'none' &&
-            rect.top > headerBottom &&
-            rect.bottom < sheetTop &&
-            rect.left >= 0 &&
-            rect.right <= window.innerWidth
-          )
-        })
-        .map((marker) => marker.ariaLabel),
-    )
-
-    return [...candidateLabels]
-      .reverse()
-      .find((label) => tappableLabels.has(label))
-  }, candidateLabels)
-}
-
-async function findLastTappableMarkerLabel(
-  page: Page,
-  candidateLabels: string[],
-) {
-  let label: string | undefined
-
-  await expect
-    .poll(async () => {
-      label = await readLastTappableMarkerLabel(page, candidateLabels)
-      return label
-    }, MAP_RENDER_TIMEOUT)
-    .toBeDefined()
-
-  return label!
-}
-
 test.describe('route page bottom sheet', () => {
   test('keeps a stop picked from the list in view after the sheet collapses', async ({
     page,
@@ -259,18 +207,10 @@ test.describe('route page bottom sheet', () => {
   }) => {
     await openRoutePage(page)
 
-    const stopMarkerLabels = Array.from(
-      { length: ROUTE_STOP_COUNT },
-      (_, index) => getRouteStopMarkerLabel(index + 1),
-    )
-    const markerLabel = await findLastTappableMarkerLabel(
-      page,
-      stopMarkerLabels,
-    )
-    const targetSequence = stopMarkerLabels.indexOf(markerLabel) + 1
-    expect(targetSequence).toBeGreaterThan(5)
-
-    await mapMarker(page, markerLabel).click()
+    const targetSequence = ROUTE_STOP_COUNT
+    const terminal = mapMarker(page, getRouteStopMarkerLabel(targetSequence))
+    await expect(terminal).toBeInViewport(MAP_RENDER_TIMEOUT)
+    await terminal.click()
 
     await expect
       .poll(async () =>
